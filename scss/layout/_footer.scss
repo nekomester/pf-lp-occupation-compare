@@ -100,11 +100,23 @@
     color: $c-main;
   }
 
+  // 作成者と、制作についての説明（README）へのリンク
   &__author {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 24px;
     margin-top: 32px;
 
     @include mq(md) {
       margin-top: 40px;
     }
+  }
+
+  &__author-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $c-main;
   }
 }

@@ -1,0 +1,12 @@
+{
+  "name": "pf-lp-occupation-compare",
+  "private": true,
+  "description": "職業比較アプリの紹介LP",
+  "scripts": {
+    "dev": "sass --watch --embed-sources scss/style.scss:css/style.css",
+    "build": "sass --no-source-map --style=compressed scss/style.scss:css/style.css"
+  },
+  "devDependencies": {
+    "sass": "^2.1.0"
+  }
+}

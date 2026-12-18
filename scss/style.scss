@@ -1,0 +1,30 @@
+@charset "UTF-8";
+
+// ==========================================================
+// 職業比較アプリ LP
+// - 数値は docs/design/A案/A案_スタイルガイド.png に合わせる
+// - ブレイクポイント: 768px（md）、1024px（lg）
+// - スマホファースト。mq(md)・mq(lg) で上書きする
+// - npm run build で css/style.css に書き出す（css/ は直接編集しない）
+// ==========================================================
+
+@use "foundation/root";
+@use "foundation/base";
+
+@use "layout/container";
+@use "layout/header";
+@use "layout/footer";
+
+@use "components/button";
+@use "components/shot";
+@use "components/section";
+@use "components/reveal";
+
+@use "sections/fv";
+@use "sections/problem";
+@use "sections/features";
+@use "sections/steps";
+@use "sections/screens";
+@use "sections/tech";
+@use "sections/faq";
+@use "sections/cta";

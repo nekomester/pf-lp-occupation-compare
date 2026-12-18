@@ -1,0 +1,72 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- このアプリでできること ----------
+.feature-list {
+  display: grid;
+  gap: 16px;
+
+  // タブレットは3列だと狭いので、1列のまま中央に寄せる
+  @include mq-between(md, lg) {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+// スマホ・タブレット: アイコンを見出しの左に置く
+// PC: アイコン → 見出し → 本文の縦積み
+.feature-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 12px;
+  padding: 24px;
+  background: $c-bg1;
+  border: 1px solid $c-line;
+  border-radius: $radius-m;
+  box-shadow: $shadow-weak;
+
+  @include mq(lg) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 32px;
+  }
+
+  &__icon {
+    @include icon-box(48px, $radius-m, $c-bg2);
+
+    @include mq(lg) {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  &__title {
+    font-size: 18px;
+    line-height: 1.5;
+
+    @include mq(lg) {
+      margin-top: 8px;
+      font-size: 20px;
+    }
+  }
+
+  &__text {
+    grid-column: 1 / -1;
+    color: $c-text-light;
+    font-size: 14px;
+    line-height: 1.8;
+
+    @include mq(lg) {
+      font-size: 15px;
+    }
+  }
+}

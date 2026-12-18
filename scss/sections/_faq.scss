@@ -1,0 +1,105 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- よくある質問（アコーディオン） ----------
+.faq {
+  display: grid;
+  gap: 8px;
+
+  @include mq(lg) {
+    gap: 12px;
+  }
+
+  &__item {
+    background: $c-bg1;
+    border: 1px solid $c-line;
+    border-radius: $radius-m;
+  }
+
+  &__q {
+    font-size: 15px;
+    line-height: 1.6;
+
+    @include mq(lg) {
+      font-size: 17px;
+    }
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    padding: 16px;
+    background: none;
+    border: 0;
+    border-radius: $radius-m;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+
+    @include mq(lg) {
+      min-height: 72px;
+      padding: 20px 24px;
+    }
+  }
+
+  &__btn:hover &__q-text {
+    color: $c-main;
+  }
+
+  &__q-text {
+    flex: 1;
+  }
+
+  // Q と A の文字
+  &__mark {
+    flex-shrink: 0;
+    color: $c-main;
+    font-size: 19px; // 太字の大きい文字（18.67px 以上）にして、A のオレンジでもコントラスト基準 3:1 を満たす
+    font-weight: 700;
+    line-height: 1.4;
+
+    @include mq(lg) {
+      font-size: 20px;
+    }
+
+    // A はアクセント色（白背景で 3.19:1。大きい太字の基準 3:1 を満たすサイズで使う）
+    &--a {
+      color: $c-accent;
+    }
+  }
+
+  // 開閉のシェブロン（上 = 開、下 = 閉）
+  &__chevron {
+    color: $c-main;
+    stroke-width: 2;
+    transition: transform 0.3s $ease-out;
+  }
+
+  &__btn[aria-expanded="true"] &__chevron {
+    transform: rotate(180deg);
+  }
+
+  // 回答の外枠。開閉のときに JS がこの高さを動かす（余白は中身に持たせる）
+  &__a {
+    overflow: hidden;
+  }
+
+  &__a-inner {
+    display: flex;
+    gap: 12px;
+    margin: 0 16px;
+    padding: 16px 0 20px;
+    border-top: 1px solid $c-line;
+    font-size: 15px;
+    line-height: 1.8;
+
+    @include mq(lg) {
+      margin: 0 24px;
+      padding: 20px 0 24px;
+      font-size: 16px;
+    }
+  }
+}

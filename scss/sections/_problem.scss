@@ -1,0 +1,57 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- こんな悩みはありませんか ----------
+.problem-list {
+  display: grid;
+  gap: 12px;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+.problem-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: $c-bg2;
+  border-radius: $radius-m;
+
+  @include mq(md) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 32px;
+  }
+
+  // タブレットは3列だと狭いので、余白と文字を少し小さく
+  @include mq-between(md, lg) {
+    padding: 24px;
+  }
+
+  &__icon {
+    @include icon-box(44px, $radius-full, $c-bg1);
+
+    @include mq(md) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  &__text {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.7;
+
+    @include mq(md) {
+      font-size: 17px;
+    }
+
+    @include mq-between(md, lg) {
+      font-size: 16px;
+    }
+  }
+}

@@ -1,0 +1,22 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// アプリ画面の枠（スクリーンショット）
+.shot {
+  width: 100%;
+  background: $c-line;
+  border: 1px solid $c-line;
+
+  &--pc {
+    aspect-ratio: 16 / 10;
+    border-radius: $radius-s;
+
+    @include mq(md) {
+      border-radius: $radius-m;
+    }
+  }
+
+  &--fv {
+    box-shadow: var(--shadow-strong);
+  }
+}

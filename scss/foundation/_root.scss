@@ -1,0 +1,22 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// 画面幅で変わる値（CSS 変数）
+:root {
+  --header-h: 68px; // スマホ・タブレット（カンプは 60px。押しやすさと余裕を見て広げた）
+  --gutter: 20px;
+  --section-py: 64px;
+  --shadow-strong: 0 6px 24px rgba(26, 36, 51, 0.1);
+
+  @include mq(md) {
+    --gutter: 40px;
+    --section-py: 80px;
+  }
+
+  @include mq(lg) {
+    --header-h: 72px;
+    --gutter: 80px;
+    --section-py: 96px;
+    --shadow-strong: 0 8px 32px rgba(26, 36, 51, 0.1);
+  }
+}

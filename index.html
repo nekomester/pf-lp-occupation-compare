@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>職業比較アプリ | 2つの職業をスキル・知識・興味・仕事価値観で比べる無料Webアプリ</title>
+  <meta name="description" content="2つの職業を、スキル・知識・興味・仕事価値観の数値で比べられる無料のWebアプリ「職業比較アプリ」の紹介ページです。job tag（職業情報提供サイト）の公開データを加工して使っています。">
+  <link rel="canonical" href="https://nekomester.github.io/pf-lp-occupation-compare/">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:title" content="職業比較アプリ | その2つの仕事、どれくらい似ている？">
+  <meta property="og:description" content="スキル・知識・興味・仕事価値観の数値で、2つの職業を比べられる無料のWebアプリです。">
+  <meta property="og:image" content="https://nekomester.github.io/pf-lp-occupation-compare/images/ogp.png">
+  <meta property="og:url" content="https://nekomester.github.io/pf-lp-occupation-compare/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="職業比較アプリ">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- フォントの CSS は表示を止めないよう後から適用する（読み込むまでは system-ui などで表示） -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JS が動くときだけ、スクロール表示などの初期状態を付ける -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
+
+  <!-- 計測タグ（Google アナリティクスなど）を入れる場合は、ここに貼る -->
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <!-- アイコン（線のアイコン。use で呼び出す） -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.3-2.4 3.6M12 17h.01"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h15M15 5l4 4M20 15H5M9 19l-4-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 14l3.5-3.5"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 6h14M4 10h9M4 14h16M4 18h7"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 50 36"><circle cx="17" cy="18" r="13.5" stroke="#1A63BF"/><circle cx="33" cy="18" r="13.5" stroke="#F47130"/></symbol>
+  </svg>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="#top">
+        <svg class="logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="logo__text">
+          <span class="logo__name">職業比較アプリ</span>
+          <span class="logo__sub">ポートフォリオ（サンプル）</span>
+        </span>
+      </a>
+
+      <nav class="gnav" aria-label="ページ内">
+        <ul class="gnav__list">
+          <li><a class="gnav__link" href="#features">できること</a></li>
+          <li><a class="gnav__link" href="#how-to">使い方</a></li>
+          <li><a class="gnav__link" href="#faq">よくある質問</a></li>
+        </ul>
+        <a class="btn btn--primary btn--header" href="https://pf-occupation-compare-fmpxkzupsaqlbswvxl5jxx.streamlit.app/" target="_blank" rel="noopener">アプリを試す</a>
+      </nav>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sp-menu" aria-label="メニューを開く">
+        <span class="menu-btn__bar"></span>
+        <span class="menu-btn__bar"></span>
+        <span class="menu-btn__bar"></span>
+      </button>
+    </div>
+
+    <!-- スマホ・タブレットのメニュー -->
+    <div class="sp-menu" id="sp-menu" hidden>
+      <nav class="sp-menu__panel" aria-label="メニュー">
+        <ul class="sp-menu__list">
+          <li><a class="sp-menu__link" href="#features">できること<svg class="icon sp-menu__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+          <li><a class="sp-menu__link" href="#how-to">使い方<svg class="icon sp-menu__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+          <li><a class="sp-menu__link" href="#faq">よくある質問<svg class="icon sp-menu__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        </ul>
+        <a class="btn btn--primary btn--block sp-menu__cta" href="https://pf-occupation-compare-fmpxkzupsaqlbswvxl5jxx.streamlit.app/" target="_blank" rel="noopener">アプリを試す<svg class="icon btn__icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="text-link sp-menu__github" href="https://github.com/nekomester/pf-occupation-compare" target="_blank" rel="noopener"><span class="text-link__label">GitHubでコードを見る</span><svg class="icon text-link__icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </nav>
+      <div class="sp-menu__overlay" data-menu-close></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. ファーストビュー -->
+    <section class="fv" id="top" aria-labelledby="fv-title">
+      <div class="container fv__inner">
+        <div class="fv__body">
+          <p class="fv__label">職業選び・転職の下調べに</p>
+          <h1 class="fv__title" id="fv-title">その2つの仕事、<br>どれくらい似ている？</h1>
+          <p class="fv__lead">スキル・知識・興味・仕事価値観の数値で、2つの職業を比べられる無料のWebアプリです。</p>
+          <div class="fv__action">
+            <a class="btn btn--primary btn--large fv__button" href="https://pf-occupation-compare-fmpxkzupsaqlbswvxl5jxx.streamlit.app/" target="_blank" rel="noopener">アプリを試す<svg class="icon btn__icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <p class="fv__note">無料・ブラウザですぐに使えます</p>
+          </div>
+        </div>
+        <div class="fv__visual">
+          <img class="shot shot--pc shot--fv"
+            src="images/fv-1280.webp"
+            srcset="images/fv-640.webp 640w, images/fv-960.webp 960w, images/fv-1280.webp 1280w"
+            sizes="(min-width: 1024px) 536px, (min-width: 768px) 640px, calc(100vw - 40px)"
+            width="1280" height="800"
+            alt="アプリの結果画面。看護師と薬剤師の類似度0.777と、看護師に似ている順で6位／425職業であることが表示され、スキルの差が大きい項目がグラフで並んでいる"
+            fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. こんな悩みはありませんか -->
+    <section class="section section--white" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-head__label">PROBLEM</p>
+          <h2 class="section-head__title" id="problem-title">こんな悩みはありませんか</h2>
+        </div>
+        <ul class="problem-list">
+          <li class="problem-card reveal">
+            <span class="problem-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></span>
+            <p class="problem-card__text">職業名は知っていても、仕事の中身の違いが分からない</p>
+          </li>
+          <li class="problem-card reveal">
+            <span class="problem-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></span>
+            <p class="problem-card__text">今の仕事の経験が、別の職業でどれくらい活かせるか知りたい</p>
+          </li>
+          <li class="problem-card reveal">
+            <span class="problem-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <p class="problem-card__text">気になる職業に近い仕事を、ほかにも探したい</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. このアプリでできること -->
+    <section class="section section--gray" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-head__label">FEATURES</p>
+          <h2 class="section-head__title" id="features-title">このアプリでできること</h2>
+          <p class="section-head__lead">2つの職業を、スキル・知識・興味・仕事価値観の数値で比べます。</p>
+        </div>
+        <ul class="feature-list">
+          <li class="feature-card reveal">
+            <span class="feature-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+            <h3 class="feature-card__title">類似度と順位</h3>
+            <p class="feature-card__text">2つの職業の類似度（−1〜1）と、職業Aに似ている順で職業Bが何位かを表示します。</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg></span>
+            <h3 class="feature-card__title">領域ごとのグラフ</h3>
+            <p class="feature-card__text">スキル・知識・興味・仕事価値観ごとにグラフで比較。全項目の数値も見られます。</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span>
+            <h3 class="feature-card__title">似ている職業の一覧</h3>
+            <p class="feature-card__text">それぞれの職業に近い職業を、一覧で表示します。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 使い方 -->
+    <section class="section section--white" id="how-to" aria-labelledby="how-to-title">
+      <div class="container">
+        <div class="section-head section-head--wide reveal">
+          <p class="section-head__label">HOW TO USE</p>
+          <h2 class="section-head__title" id="how-to-title">使い方</h2>
+          <p class="section-head__lead">3つのステップで、すぐに結果が見られます。</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step__body reveal reveal--from-left">
+              <p class="step__num"><span class="step__num-big">01</span><span class="step__num-label">STEP 1</span></p>
+              <h3 class="step__title">職業を2つ選ぶ</h3>
+              <p class="step__text">職業名の一部を入力すると、候補が絞り込まれます。比べたい職業を2つ選んでください。</p>
+            </div>
+            <img class="shot shot--pc step__shot reveal reveal--from-right"
+              src="images/step1-1280.webp"
+              srcset="images/step1-640.webp 640w, images/step1-960.webp 960w, images/step1-1280.webp 1280w"
+              sizes="(min-width: 1024px) 520px, (min-width: 768px) calc((100vw - 120px) / 2), calc(100vw - 40px)"
+              width="1280" height="800" loading="lazy"
+              alt="職業Aに看護師、職業Bに薬剤師を選んだ画面。職業名の入力欄と、比べる領域の選択ボタンがある">
+          </li>
+          <li class="step step--reverse">
+            <div class="step__body reveal reveal--from-right">
+              <p class="step__num"><span class="step__num-big">02</span><span class="step__num-label">STEP 2</span></p>
+              <h3 class="step__title">比べる領域を選ぶ</h3>
+              <p class="step__text">スキル・知識・興味・仕事価値観の中から、比べたい領域を選びます。</p>
+            </div>
+            <img class="shot shot--pc step__shot reveal reveal--from-left"
+              src="images/step2-1280.webp"
+              srcset="images/step2-640.webp 640w, images/step2-960.webp 960w, images/step2-1280.webp 1280w"
+              sizes="(min-width: 1024px) 520px, (min-width: 768px) calc((100vw - 120px) / 2), calc(100vw - 40px)"
+              width="1280" height="800" loading="lazy"
+              alt="比べる領域としてスキル・知識・興味・仕事価値観のボタンが並び、その下に領域ごとの比較のタブがある画面">
+          </li>
+          <li class="step">
+            <div class="step__body reveal reveal--from-left">
+              <p class="step__num"><span class="step__num-big">03</span><span class="step__num-label">STEP 3</span></p>
+              <h3 class="step__title">結果を見る</h3>
+              <p class="step__text">類似度、領域ごとのグラフ、似ている職業の一覧が表示されます。</p>
+            </div>
+            <img class="shot shot--pc step__shot reveal reveal--from-right"
+              src="images/step3-1280.webp"
+              srcset="images/step3-640.webp 640w, images/step3-960.webp 960w, images/step3-1280.webp 1280w"
+              sizes="(min-width: 1024px) 520px, (min-width: 768px) calc((100vw - 120px) / 2), calc(100vw - 40px)"
+              width="1280" height="800" loading="lazy"
+              alt="看護師に似ている職業の一覧。1位 助産師、2位 歯科衛生士、3位 理学療法士と、順位・職業名・類似度が表で並んでいる">
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. 画面イメージ -->
+    <section class="section section--gray section--screens" id="screens" aria-labelledby="screens-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-head__label">SCREENS</p>
+          <h2 class="section-head__title" id="screens-title">画面イメージ</h2>
+          <p class="section-head__lead">スマホで使ったときの画面です。</p>
+        </div>
+      </div>
+
+      <div class="slider reveal" data-slider role="region" aria-roledescription="カルーセル" aria-label="スマホの画面イメージ">
+        <div class="slider__stage">
+          <button class="slider__arrow slider__arrow--prev" type="button" data-slider-prev aria-label="前の画面" hidden>
+            <svg class="icon slider__arrow-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          </button>
+          <div class="slider__viewport" data-slider-viewport tabindex="0" role="group" aria-label="画面イメージ（左右にスクロールできます）">
+            <ul class="slider__track" data-slider-track>
+              <li class="slider__slide" aria-roledescription="スライド" aria-label="1 / 3">
+                <img class="slider__shot"
+                  src="images/sp1-600.webp"
+                  srcset="images/sp1-300.webp 300w, images/sp1-450.webp 450w, images/sp1-600.webp 600w"
+                  sizes="(min-width: 768px) 248px, 216px"
+                  width="600" height="1298" loading="lazy"
+                  alt="スマホでの最初の画面。職業Aに看護師、職業Bに薬剤師を選び、類似度0.777と6位／425職業が表示されている">
+                <p class="slider__caption">1. 職業を選ぶ</p>
+              </li>
+              <li class="slider__slide" aria-roledescription="スライド" aria-label="2 / 3">
+                <img class="slider__shot"
+                  src="images/sp2-600.webp"
+                  srcset="images/sp2-300.webp 300w, images/sp2-450.webp 450w, images/sp2-600.webp 600w"
+                  sizes="(min-width: 768px) 248px, 216px"
+                  width="600" height="1298" loading="lazy"
+                  alt="スマホでのグラフ画面。スキルの差が大きい10項目について、看護師と薬剤師の値が点と線で比べられている">
+                <p class="slider__caption">2. 結果を見る</p>
+              </li>
+              <li class="slider__slide" aria-roledescription="スライド" aria-label="3 / 3">
+                <img class="slider__shot"
+                  src="images/sp3-600.webp"
+                  srcset="images/sp3-300.webp 300w, images/sp3-450.webp 450w, images/sp3-600.webp 600w"
+                  sizes="(min-width: 768px) 248px, 216px"
+                  width="600" height="1298" loading="lazy"
+                  alt="スマホでの似ている職業の画面。看護師に似ている職業が、順位と類似度付きで表に並んでいる">
+                <p class="slider__caption">3. 似ている職業</p>
+              </li>
+            </ul>
+          </div>
+          <button class="slider__arrow slider__arrow--next" type="button" data-slider-next aria-label="次の画面" hidden>
+            <svg class="icon slider__arrow-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+        <div class="slider__dots" data-slider-dots aria-hidden="true">
+          <span class="slider__dot is-current"></span>
+          <span class="slider__dot"></span>
+          <span class="slider__dot"></span>
+        </div>
+        <p class="visually-hidden" data-slider-status aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 6. 使っている技術とデータ -->
+    <section class="section section--white" id="tech" aria-labelledby="tech-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-head__label">TECHNOLOGY &amp; DATA</p>
+          <h2 class="section-head__title" id="tech-title">使っている技術とデータ</h2>
+        </div>
+        <ul class="tech-list">
+          <li class="tech-item reveal">
+            <span class="tech-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+            <div class="tech-item__body">
+              <h3 class="tech-item__title">Python</h3>
+              <p class="tech-item__text">データの加工と類似度の計算を、Python で行っています。</p>
+            </div>
+          </li>
+          <li class="tech-item reveal">
+            <span class="tech-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></span>
+            <div class="tech-item__body">
+              <h3 class="tech-item__title">Streamlit</h3>
+              <p class="tech-item__text">画面は Streamlit で作っています。ブラウザから使えます。</p>
+            </div>
+          </li>
+          <li class="tech-item reveal">
+            <span class="tech-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span>
+            <div class="tech-item__body">
+              <h3 class="tech-item__title">job tag の数値系データ</h3>
+              <p class="tech-item__text">job tag が公開している簡易版の数値系データを加工して使っています。</p>
+            </div>
+          </li>
+          <li class="tech-item reveal">
+            <span class="tech-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div class="tech-item__body">
+              <h3 class="tech-item__title">自動テスト</h3>
+              <p class="tech-item__text">類似度などの計算が正しいか、自動テストで確認しています。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. よくある質問 -->
+    <section class="section section--gray" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-head reveal">
+          <p class="section-head__label">FAQ</p>
+          <h2 class="section-head__title" id="faq-title">よくある質問</h2>
+        </div>
+        <div class="faq" data-accordion>
+          <div class="faq__item reveal">
+            <h3 class="faq__q">
+              <button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+                <span class="faq__mark" aria-hidden="true">Q</span>
+                <span class="faq__q-text">無料で使えますか？登録は必要ですか？</span>
+                <svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+            </h3>
+            <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq__a-inner">
+                <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+                <p>無料で使えます。会員登録やログインは必要ありません。ブラウザでページを開けば、そのまま使い始められます。</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3 class="faq__q">
+              <button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-a2" id="faq-q2">
+                <span class="faq__mark" aria-hidden="true">Q</span>
+                <span class="faq__q-text">データはどこから来ていますか？</span>
+                <svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+            </h3>
+            <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div class="faq__a-inner">
+                <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+                <p>厚生労働省の職業情報提供サイト（job tag）で公開されている「簡易版数値系ダウンロードデータ」を加工して使っています。数値は、各職業の就業者に尋ねた回答の平均値です。</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3 class="faq__q">
+              <button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-a3" id="faq-q3">
+                <span class="faq__mark" aria-hidden="true">Q</span>
+                <span class="faq__q-text">類似度はどう計算していますか？</span>
+                <svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+            </h3>
+            <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              <div class="faq__a-inner">
+                <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+                <p>領域ごとに値の範囲をそろえ、どの職業でも高い項目の影響を除いたうえで、2つの職業の特徴がどれだけ同じ向きかを−1〜1で表しています。詳しい手順は、アプリ内の「計算方法」で説明しています。</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3 class="faq__q">
+              <button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-a4" id="faq-q4">
+                <span class="faq__mark" aria-hidden="true">Q</span>
+                <span class="faq__q-text">スマホでも使えますか？</span>
+                <svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+            </h3>
+            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              <div class="faq__a-inner">
+                <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+                <p>使えます。画面の幅に合わせて表示が切り替わるので、スマホのブラウザからそのまま操作できます。</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3 class="faq__q">
+              <button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-a5" id="faq-q5">
+                <span class="faq__mark" aria-hidden="true">Q</span>
+                <span class="faq__q-text">開くのに時間がかかるのはなぜですか？</span>
+                <svg class="icon faq__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+            </h3>
+            <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+              <div class="faq__a-inner">
+                <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+                <p>アプリは Streamlit Community Cloud で公開しており、しばらく使われないとスリープします。スリープ中は起動に数十秒ほどかかることがあります。画面の案内に従って起動し、少しお待ちください。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel reveal">
+          <h2 class="cta__title" id="cta-title"><span class="cta__line">まずは気になる</span><span class="cta__line">2つの職業を</span><span class="cta__line">比べてみませんか</span></h2>
+          <div class="cta__actions">
+            <a class="btn btn--white" href="https://pf-occupation-compare-fmpxkzupsaqlbswvxl5jxx.streamlit.app/" target="_blank" rel="noopener">アプリを試す<svg class="icon btn__icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="text-link text-link--white" href="https://github.com/nekomester/pf-occupation-compare" target="_blank" rel="noopener"><span class="text-link__label">GitHubでコードを見る</span><svg class="icon text-link__icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. フッター -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="footer__logo" href="#top">
+          <svg class="footer__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+          <span>職業比較アプリ</span>
+        </a>
+        <nav aria-label="フッター">
+          <ul class="footer__nav">
+            <li><a class="footer__nav-link" href="#features">できること</a></li>
+            <li><a class="footer__nav-link" href="#how-to">使い方</a></li>
+            <li><a class="footer__nav-link" href="#faq">よくある質問</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__notes">
+        <p>このサイトのデータは、職業情報提供サイト（job tag）のデータを加工して作成しています。</p>
+        <p>出典：独立行政法人労働政策研究・研修機構（JILPT）作成 職業情報データベース 簡易版数値系ダウンロードデータ ver.7.00（最終更新日 2026/2/10）。<a class="footer__note-link" href="https://shigoto.mhlw.go.jp/User/download" target="_blank" rel="noopener">職業情報提供サイト（job tag）</a>より 2026-12-10 にダウンロード（https://shigoto.mhlw.go.jp/User/download）を加工して作成。職業情報データベースの著作権は JILPT に帰属します。</p>
+        <p>個人が作成したもので、厚生労働省およびJILPTとは関係ありません。</p>
+      </div>
+      <p class="footer__author">作成：kemkem</p>
+    </div>
+  </footer>
+</body>
+</html>

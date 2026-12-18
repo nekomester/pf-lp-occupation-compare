@@ -1,0 +1,183 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- ファーストビュー ----------
+.fv {
+  @include dot-grid(radial-gradient(ellipse 70% 90% at 78% 35%, #000 20%, transparent 75%), 0.3);
+  padding: 48px 0 64px;
+  background: $c-bg2;
+
+  @include mq(md) {
+    padding: 72px 0 88px;
+  }
+
+  @include mq(lg) {
+    padding: 96px 0 112px;
+  }
+
+  &__inner {
+    display: grid;
+    gap: 32px;
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 520fr) minmax(0, 536fr);
+      align-items: center;
+      gap: 64px;
+    }
+  }
+
+  // 読み込み時のフェードイン（CSS のみ。JS では隠さない）
+  // ラベル → 見出し → リード → ボタンの順に、少しずつずらして下から出す
+  &__label,
+  &__title,
+  &__lead,
+  &__action {
+    @include motion-ok {
+      animation: fv-in-up 0.5s $ease-out both;
+    }
+  }
+
+  &__title {
+    @include motion-ok {
+      animation-delay: 0.06s;
+    }
+  }
+
+  &__lead {
+    @include motion-ok {
+      animation-delay: 0.12s;
+    }
+  }
+
+  &__action {
+    @include motion-ok {
+      animation-delay: 0.18s;
+    }
+  }
+
+  &__visual {
+    @include motion-ok {
+      animation: fv-in-zoom 0.5s $ease-out 0.1s both;
+    }
+
+    @include mq(md) {
+      max-width: 640px;
+    }
+
+    @include mq(lg) {
+      max-width: none;
+    }
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    background: $c-bg1;
+    border: 1px solid $c-line;
+    border-radius: $radius-full;
+    color: $c-main;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+
+    @include mq(lg) {
+      height: 32px;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+  }
+
+  &__title {
+    margin-top: 20px;
+    font-size: 30px;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+
+    @include mq(md) {
+      font-size: 40px;
+      line-height: 1.4;
+    }
+
+    @include mq(lg) {
+      margin-top: 24px;
+      font-size: 48px;
+    }
+  }
+
+  &__lead {
+    margin-top: 16px;
+    color: $c-text-light;
+    font-size: 15px;
+    line-height: 1.85;
+
+    @include mq(md) {
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    @include mq(lg) {
+      margin-top: 24px;
+    }
+  }
+
+  &__action {
+    margin-top: 28px;
+
+    @include mq(lg) {
+      margin-top: 40px;
+    }
+  }
+
+  // スマホは幅いっぱいのボタン（.btn と Mix で使う）
+  &__button {
+    display: flex;
+    width: 100%;
+
+    @include mq(md) {
+      display: inline-flex;
+      width: auto;
+    }
+  }
+
+  &__note {
+    margin-top: 12px;
+    color: $c-text-light;
+    font-size: 12px;
+    text-align: center;
+
+    @include mq(md) {
+      font-size: 13px;
+      text-align: left;
+    }
+
+    @include mq(lg) {
+      margin-top: 16px;
+    }
+  }
+}
+
+@keyframes fv-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fv-in-zoom {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

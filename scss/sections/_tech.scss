@@ -1,0 +1,63 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- 使っている技術とデータ ----------
+// スマホ: 区切り線の縦リスト / タブレット: 2列 / PC: 4列（上に太線）
+.tech-list {
+  border-bottom: 1px solid $c-line;
+
+  @include mq(md) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 32px;
+    border-bottom: 0;
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tech-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid $c-line;
+
+  @include mq(md) {
+    flex-direction: column;
+    padding: 24px 0 0;
+    border-top: 2px solid $c-main;
+  }
+
+  &__icon {
+    @include icon-box(44px, 10px, $c-bg2);
+
+    @include mq(md) {
+      width: 48px;
+      height: 48px;
+      border-radius: $radius-m;
+    }
+  }
+
+  &__title {
+    font-size: 16px;
+    line-height: 1.5;
+
+    @include mq(md) {
+      font-size: 18px;
+    }
+  }
+
+  &__text {
+    margin-top: 4px;
+    color: $c-text-light;
+    font-size: 14px;
+    line-height: 1.8;
+
+    @include mq(md) {
+      margin-top: 8px;
+      font-size: 15px;
+    }
+  }
+}

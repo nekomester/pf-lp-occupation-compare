@@ -1,0 +1,38 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- スクロールで表示 ----------
+// JS（IntersectionObserver）が画面に入った要素に .is-visible を付ける
+// JS が動かないとき・動きを減らす設定のときは、最初から表示したままにする
+.reveal {
+  @include motion-ok {
+    .js & {
+      opacity: 0;
+      transform: translateY(40px);
+      transition:
+        opacity 0.8s $ease-out,
+        transform 0.9s $ease-out;
+    }
+
+    // 左右から入る（使い方）
+    .js &--from-left {
+      transform: translateX(-64px);
+    }
+
+    .js &--from-right {
+      transform: translateX(64px);
+    }
+
+    .js &.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    // 並んでいる要素は少しずつずらして出す
+    @for $i from 2 through 5 {
+      .js &:nth-child(#{$i}) {
+        transition-delay: ($i - 1) * 0.12s;
+      }
+    }
+  }
+}

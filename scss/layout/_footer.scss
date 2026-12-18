@@ -1,0 +1,110 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+.footer {
+  padding: 48px 0 40px;
+  background: $c-bg2;
+  border-top: 1px solid $c-line;
+  color: $c-text-light;
+  font-size: 12px;
+  line-height: 1.8;
+
+  @include mq(md) {
+    padding: 48px 0;
+    font-size: 13px;
+  }
+
+  &__top {
+    padding-bottom: 24px;
+    border-bottom: 1px solid $c-line;
+
+    @include mq(md) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: $c-text;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+
+    @include mq(md) {
+      font-size: 18px;
+    }
+  }
+
+  &__mark {
+    width: 26px;
+    height: 19px;
+    fill: none;
+    stroke-width: 3;
+
+    @include motion-ok {
+      transition: transform 0.7s $ease-out;
+
+      .footer__logo:hover & {
+        transform: rotate(360deg);
+      }
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-top: 16px;
+
+    @include mq(md) {
+      gap: 0 40px;
+      margin-top: 0;
+    }
+  }
+
+  &__nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $c-text;
+    font-size: 14px;
+    text-decoration: none;
+
+    @include mq(md) {
+      font-size: 15px;
+    }
+
+    &:hover {
+      color: $c-main;
+    }
+  }
+
+  &__notes {
+    display: grid;
+    gap: 8px;
+    margin-top: 24px;
+
+    @include mq(md) {
+      gap: 12px;
+      margin-top: 32px;
+    }
+  }
+
+  &__note-link {
+    color: $c-main;
+  }
+
+  &__author {
+    margin-top: 32px;
+
+    @include mq(md) {
+      margin-top: 40px;
+    }
+  }
+}

@@ -1,0 +1,203 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- 画面イメージ（スライダー） ----------
+// 中央の画面は --slide-w、左右の画面は --side-scale 倍に縮めて見せる
+.slider {
+  --slide-w: 216px;
+  --slide-gap: 46px;
+  --side-scale: 0.833; // 左右の画面: 180 / 216
+  --slide-radius: 26px;
+  position: relative;
+
+  @include mq(md) {
+    --slide-w: 248px;
+    --slide-gap: 16px;
+    --side-scale: 0.806; // 200 / 248
+    --slide-radius: 28px;
+  }
+
+  &__stage {
+    position: relative;
+
+    // タブレット以上: [前へ] [画面] [次へ] を横に並べる
+    @include mq(md) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding-inline: var(--gutter);
+    }
+  }
+
+  &__viewport {
+    position: relative; // JS で offsetLeft を測る基準
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    @include mq(md) {
+      flex: 0 1 784px;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  // 左右の余白を「viewport の半分 − 画面の半分」にして、端の画面も中央に止まれるようにする
+  // padding の % は親（viewport）の幅が基準になる
+  &__track {
+    display: flex;
+    gap: var(--slide-gap);
+    width: max-content;
+    padding: 24px calc(50% - var(--slide-w) / 2) 8px;
+  }
+
+  &__arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: $c-bg1;
+    border: 1px solid $c-line;
+    border-radius: $radius-full;
+    color: $c-main;
+    cursor: pointer;
+
+    // スマホ: ドットと同じ行に並べる
+    @include mq-down(md) {
+      position: absolute;
+      bottom: -64px;
+    }
+
+    @include mq(md) {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 24px; // キャプションの分だけ上にずらし、画面の中央にそろえる
+      box-shadow: $shadow-weak;
+    }
+
+    &:hover {
+      background: $c-accent-hover-bg;
+    }
+
+    &--prev {
+      @include mq-down(md) {
+        right: calc(50% + 48px);
+      }
+    }
+
+    &--next {
+      @include mq-down(md) {
+        left: calc(50% + 48px);
+      }
+    }
+  }
+
+  &__arrow-icon {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+
+    @include mq(md) {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+
+    @include mq-down(md) {
+      margin-top: 16px;
+    }
+
+    @include mq(md) {
+      gap: 10px;
+      height: auto;
+      margin-top: 40px;
+    }
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-full;
+    background: $c-text-light;
+    transition: width 0.2s, background-color 0.2s;
+
+    &.is-current {
+      width: 24px;
+      background: $c-main;
+
+      @include mq(md) {
+        width: 28px;
+      }
+    }
+  }
+}
+
+// 1枚分（画面＋キャプション）
+.slider__slide {
+  flex: 0 0 var(--slide-w);
+  scroll-snap-align: center;
+  text-align: center;
+}
+
+.slider__shot {
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  object-position: top;
+  background: $c-line;
+  border-radius: var(--slide-radius);
+  box-shadow: var(--shadow-strong);
+}
+
+.slider__caption {
+  margin-top: 16px;
+  color: $c-text-light;
+  font-size: 14px;
+  line-height: 1.5;
+
+  @include mq(md) {
+    font-size: 16px;
+  }
+
+  .slider__slide.is-current & {
+    color: $c-text;
+    font-weight: 700;
+  }
+}
+
+// JS が動くときは、中央以外の画面を小さくする
+.js .slider[data-ready] {
+  .slider__shot,
+  .slider__caption {
+    transition: transform 0.3s ease-out;
+  }
+
+  .slider__slide:not(.is-current) {
+    .slider__shot {
+      transform: scale(var(--side-scale));
+      box-shadow: none;
+    }
+
+    // 縮んだ画面のすぐ下にキャプションを寄せる
+    .slider__caption {
+      transform: translateY(calc(var(--slide-w) * 19.5 / 9 * (1 - var(--side-scale)) / -2));
+    }
+  }
+}

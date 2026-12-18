@@ -1,0 +1,73 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- セクション共通 ----------
+.section {
+  padding: var(--section-py) 0;
+  overflow-x: clip; // 横から入る要素（.reveal--from-*）のはみ出しを切る
+
+  &--white {
+    background: $c-bg1;
+  }
+
+  &--gray {
+    @include dot-grid(linear-gradient(to bottom, #000, transparent 55%), 0.18);
+    background: $c-bg2;
+  }
+}
+
+// ラベル（英字）＋見出し＋リード
+.section-head {
+  margin-bottom: 32px;
+  text-align: center;
+
+  @include mq(lg) {
+    margin-bottom: 56px;
+  }
+
+  &--wide {
+    @include mq(lg) {
+      margin-bottom: 64px;
+    }
+  }
+
+  &__label {
+    color: $c-main;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+
+    @include mq(lg) {
+      font-size: 13px;
+    }
+  }
+
+  &__title {
+    margin-top: 8px;
+    font-size: 24px;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+
+    @include mq(lg) {
+      margin-top: 12px;
+      font-size: 32px;
+      line-height: 1.4;
+    }
+  }
+
+  // 1行なら中央、折り返したら左揃え（幅を中身に合わせて中央に置く）
+  &__lead {
+    width: fit-content;
+    margin: 8px auto 0;
+    color: $c-text-light;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: left;
+
+    @include mq(lg) {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+  }
+}

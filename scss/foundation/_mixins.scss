@@ -1,0 +1,61 @@
+@use "sass:map";
+@use "variables" as *;
+
+// 指定の幅以上: @include mq(md) { ... }
+@mixin mq($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// 指定の幅未満: @include mq-down(md) { ... }
+@mixin mq-down($bp) {
+  @media (max-width: map.get($breakpoints, $bp) - 1px) {
+    @content;
+  }
+}
+
+// 2つの幅の間（タブレットだけ など）: @include mq-between(md, lg) { ... }
+@mixin mq-between($from, $to) {
+  @media (min-width: map.get($breakpoints, $from)) and (max-width: map.get($breakpoints, $to) - 1px) {
+    @content;
+  }
+}
+
+// 動きを減らす設定でないときだけ
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// アイコンを中央に置く四角・丸の枠
+@mixin icon-box($size, $radius, $bg) {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  background: $bg;
+  border-radius: $radius;
+  color: $c-main;
+}
+
+// 背景のドット方眼（データを扱うアプリらしさを出す飾り）
+// 背景色の上・中身の下に ::before で敷き、$mask で端に向かって薄く消す
+@mixin dot-grid($mask, $opacity: 0.16, $size: 24px) {
+  position: relative;
+  isolation: isolate; // ::before（z-index: -1）を、この要素の背景より上・中身より下に置く
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba($c-main, $opacity) 1.4px, transparent 1.9px);
+    background-size: $size $size;
+    background-position: center top;
+    mask-image: $mask;
+  }
+}

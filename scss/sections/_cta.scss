@@ -1,0 +1,64 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- CTA ----------
+.cta {
+  padding: 56px 0;
+  background: $c-bg1;
+
+  @include mq(lg) {
+    padding: 96px 0;
+  }
+
+  &__panel {
+    padding: 40px 20px;
+    background: $c-main;
+    border-radius: $radius-l;
+    color: $c-white;
+    text-align: center;
+
+    @include mq(md) {
+      padding: 72px 48px;
+    }
+  }
+
+  &__title {
+    font-size: 22px;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+
+    @include mq(md) {
+      font-size: 32px;
+      line-height: 1.5;
+    }
+  }
+
+  // スマホは3行。PC は「まずは気になる2つの職業を / 比べてみませんか」の2行
+  &__line {
+    display: block;
+
+    @include mq(md) {
+      display: inline;
+
+      &:nth-child(2)::after {
+        content: "\A";
+        white-space: pre;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 32px;
+    }
+  }
+}

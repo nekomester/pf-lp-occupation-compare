@@ -1,0 +1,41 @@
+// Sass 変数（コンパイル時に決まる値）
+// 画面幅で変わる値は _root.scss の CSS 変数にする
+
+// 色
+$c-main: #1a63bf;
+$c-accent: #e86b2e;
+$c-accent-hover-bg: #feefe7;
+$c-bg1: #ffffff;
+$c-bg2: #f3f6fa;
+$c-text: #1a2433;
+$c-text-light: #556070;
+$c-line: #d6dee8;
+$c-white: #fff;
+$c-overlay: rgba(26, 36, 51, 0.48);
+
+// 影（3段階＋メニュー）。強い影は画面幅で変わるので CSS 変数 --shadow-strong
+$shadow-weak: 0 1px 2px rgba(26, 36, 51, 0.06);
+$shadow-btn: 0 2px 4px rgba(26, 36, 51, 0.12);
+$shadow-menu: 0 12px 32px rgba(26, 36, 51, 0.16);
+
+// 角丸
+$radius-s: 8px;
+$radius-m: 12px;
+$radius-l: 16px;
+$radius-full: 999px;
+
+// レイアウト
+$content-max: 1120px;
+$faq-max: 800px;
+
+// フォント
+$font: "Noto Sans JP", system-ui, -apple-system, "Hiragino Sans", sans-serif;
+
+// 動き
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1); // 最初に速く、最後にゆっくり止まる
+
+// ブレイクポイント
+$breakpoints: (
+  md: 768px,
+  lg: 1024px,
+);

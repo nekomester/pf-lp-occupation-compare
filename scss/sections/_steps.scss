@@ -1,0 +1,89 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- 使い方 ----------
+.steps {
+  display: grid;
+  gap: 40px;
+
+  @include mq(md) {
+    gap: 64px;
+  }
+}
+
+// タブレット以上は2列。--reverse は画像を左に置く
+.step {
+  @include mq(md) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 40px;
+  }
+
+  @include mq(lg) {
+    column-gap: 80px;
+  }
+
+  &--reverse &__body {
+    @include mq(md) {
+      order: 2;
+    }
+  }
+
+  &__num {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: $c-main;
+    font-weight: 700;
+  }
+
+  &__num-big {
+    font-size: 36px;
+    line-height: 1;
+
+    @include mq(lg) {
+      font-size: 48px;
+    }
+  }
+
+  &__num-label {
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+
+    @include mq(lg) {
+      font-size: 13px;
+    }
+  }
+
+  &__title {
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 1.5;
+
+    @include mq(lg) {
+      font-size: 24px;
+    }
+  }
+
+  &__text {
+    margin-top: 8px;
+    color: $c-text-light;
+    font-size: 15px;
+    line-height: 1.8;
+
+    @include mq(lg) {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+  }
+
+  &__shot {
+    margin-top: 20px;
+
+    @include mq(md) {
+      margin-top: 0;
+    }
+  }
+}

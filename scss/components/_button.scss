@@ -1,0 +1,120 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+// ---------- ボタン ----------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 32px;
+  border-radius: $radius-s;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: $shadow-btn;
+  transition: background-color 0.2s, color 0.2s;
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+
+    // ホバーで矢印を右へ動かす
+    @include motion-ok {
+      transition: transform 0.3s $ease-out;
+
+      .btn:hover & {
+        transform: translateX(6px);
+      }
+    }
+  }
+
+  // アクセント色（アプリを試す）
+  &--primary {
+    background: $c-accent;
+    color: $c-white;
+
+    &:hover {
+      background: $c-accent-hover-bg;
+      color: $c-main;
+    }
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  &--header {
+    min-height: 48px;
+    padding: 0 24px;
+  }
+
+  &--large {
+    @include mq(md) {
+      min-height: 56px;
+    }
+  }
+
+  // 濃い背景用（CTA パネル内）
+  &--white {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 40px;
+    background: $c-bg1;
+    color: $c-main;
+    font-size: 16px;
+
+    @include mq(md) {
+      width: auto;
+      min-height: 56px;
+      font-size: 17px;
+    }
+
+    &:hover {
+      background: $c-accent-hover-bg;
+    }
+  }
+}
+
+// ---------- テキストリンク ----------
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  color: $c-main;
+  font-size: 14px;
+  text-decoration: none;
+
+  @include mq(md) {
+    font-size: 15px;
+  }
+
+  &__label {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+
+    @include mq(md) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &:hover &__label {
+    text-decoration-thickness: 2px;
+  }
+
+  &--white {
+    color: $c-white;
+  }
+}

@@ -1,0 +1,12 @@
+@use "../foundation/variables" as *;
+
+.container {
+  width: 100%;
+  max-width: calc(#{$content-max} + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  &--narrow {
+    max-width: calc(#{$faq-max} + var(--gutter) * 2);
+  }
+}
